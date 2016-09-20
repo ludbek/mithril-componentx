@@ -1,6 +1,5 @@
 import {factory, base, validateComponent, isMithril1} from "../src/index.js";
 import chai from "chai";
-import m from "mithril";
 
 let expect = chai.expect;
 
@@ -18,21 +17,21 @@ describe("validateComponent", () => {
 });
 
 
-describe("isMithril1", () => {
-	it("returns true for mithril version 1.x.x", () => {
-		let m = {
-			version: "1.0.0"
-		};
-		expect(isMithril1(m)).to.equal(true);
-	});
-
-	it("returns false for mithril version 0.x.x", () => {
-		let m = {
-			version: "0.2.0"
-		};
-		expect(isMithril1(m)).to.equal(false);
-	});
-});
+// describe("isMithril1", () => {
+// 	it("returns true for mithril version 1.x.x", () => {
+// 		let m = {
+// 			version: "1.0.0"
+// 		};
+// 		expect(isMithril1(m)).to.equal(true);
+// 	});
+//
+// 	it("returns false for mithril version 0.x.x", () => {
+// 		let m = {
+// 			version: "0.2.0"
+// 		};
+// 		expect(isMithril1(m)).to.equal(false);
+// 	});
+// });
 
 
 describe("base", () => {
@@ -191,6 +190,8 @@ describe("base", () => {
 });
 
 describe("factory", () => {
+	let vdom;
+
     it("validates component", () => {
         expect(factory.bind(factory, {})).to.throw(Error);
 
@@ -248,15 +249,6 @@ describe("factory", () => {
         let bComponent = factory(bStruct);
         expect(bComponent.view()).to.equal(aStruct.view());
     });
-
-	it("does not include controller for mithril1.", () => {
-		m.version = "1.0.0";
-
-		let aComponent = factory({view () {}});
-		expect(aComponent.controller).to.not.exist;
-
-		m.version = "0.2.0";
-	});
 
     describe("aComponent", () => {
         describe(".view", () => {
